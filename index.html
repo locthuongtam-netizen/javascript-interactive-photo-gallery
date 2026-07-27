@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #image {
+            width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            border: 2px solid black;
+            background-color: #eee;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .preview {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            margin: 10px;
+            cursor: pointer;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Interactive Photo Gallery</h1>
+
+    <div id="image">
+        Hover over an image below to display here.
+    </div>
+
+    <div>
+        <img class="preview" src="https://picsum.photos/id/1015/600/400" alt="Mountain landscape"
+            onmouseover="upDate(this)" onmouseout="undo()">
+
+        <img class="preview" src="https://picsum.photos/id/1016/600/400" alt="Beautiful forest"
+            onmouseover="upDate(this)" onmouseout="undo()">
+
+        <img class="preview" src="https://picsum.photos/id/1025/600/400" alt="Cute dog" onmouseover="upDate(this)"
+            onmouseout="undo()">
+    </div>
+
+    <script>
+        function upDate(element) {
+            console.log("Mouse over image");
+            console.log(element.alt);
+            console.log(element.src);
+
+            document.getElementById("image").innerHTML = element.alt;
+
+            document.getElementById("image").style.backgroundImage =
+                "url('" + element.src + "')";
+        }
+
+        function undo() {
+            document.getElementById("image").style.backgroundImage = "url('')";
+
+            document.getElementById("image").innerHTML =
+                "Hover over an image below to display here.";
+        }
+    </script>
+
+</body>
+
+</html>
